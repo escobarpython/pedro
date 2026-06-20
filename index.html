@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="escobar@python. Hardware, pesquisa, produto. POA." />
+  <title>escobarpython</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <canvas id="grain-canvas" aria-hidden="true"></canvas>
+
+  <div id="cursor" aria-hidden="true">
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+  </div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <span class="nav-logo mono green">EP</span>
+    <div class="nav-links">
+      <a href="#projetos" class="mono nav-link hover-target">PROJETOS</a>
+      <a href="#sobre" class="mono nav-link hover-target">SOBRE</a>
+      <a href="#contato" class="mono nav-link hover-target">CONTATO</a>
+    </div>
+    <button id="sound-toggle" class="mono hover-target" aria-label="Toggle som">
+      <span id="sound-icon">◎ SOM</span>
+    </button>
+  </nav>
+
+  <!-- ══════════════ HERO ══════════════ -->
+  <section id="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- ticker -->
+    <div id="ticker" aria-hidden="true">
+      <div id="ticker-inner" class="mono">
+        HARDWARE&nbsp;&nbsp;/&nbsp;&nbsp;IOT&nbsp;&nbsp;/&nbsp;&nbsp;PESQUISA&nbsp;&nbsp;/&nbsp;&nbsp;PRODUTO&nbsp;&nbsp;/&nbsp;&nbsp;MÚSICA&nbsp;&nbsp;/&nbsp;&nbsp;EDGE COMPUTING&nbsp;&nbsp;/&nbsp;&nbsp;TINYML&nbsp;&nbsp;/&nbsp;&nbsp;POA&nbsp;&nbsp;/&nbsp;&nbsp;2026&nbsp;&nbsp;/&nbsp;&nbsp;HARDWARE&nbsp;&nbsp;/&nbsp;&nbsp;IOT&nbsp;&nbsp;/&nbsp;&nbsp;PESQUISA&nbsp;&nbsp;/&nbsp;&nbsp;PRODUTO&nbsp;&nbsp;/&nbsp;&nbsp;MÚSICA&nbsp;&nbsp;/&nbsp;&nbsp;EDGE COMPUTING&nbsp;&nbsp;/&nbsp;&nbsp;TINYML&nbsp;&nbsp;/&nbsp;&nbsp;POA&nbsp;&nbsp;/&nbsp;&nbsp;2026&nbsp;&nbsp;/&nbsp;&nbsp;HARDWARE&nbsp;&nbsp;/&nbsp;&nbsp;IOT&nbsp;&nbsp;/&nbsp;&nbsp;PESQUISA&nbsp;&nbsp;/&nbsp;&nbsp;
+      </div>
+    </div>
+
+    <div id="hero-content">
+      <div id="hero-name-wrap">
+        <h1 id="hero-name" aria-label="esco" data-glitch="ESCOBAR">
+          <span class="name-line" id="name-line-1"></span>
+          <span class="name-line" id="name-line-2"></span>
+        </h1>
+      </div>
+
+      <div id="hero-meta">
+        <p id="hero-tagline">hardware. pesquisa.<br>coisas que funcionam de verdade.</p>
+        <div id="hero-location" class="mono">
+          <span class="green">POA</span>
+          <span class="sep">/</span>
+          <span>BR</span>
+          <span class="sep">/</span>
+          <span id="hero-year">2026</span>
+        </div>
+      </div>
+
+      <div id="hero-terminal" class="mono" aria-hidden="true">
+<pre>┌──────────────────────────────────┐
+│ <span class="green">escobar@python</span>:~$ ls ./projetos  │
+│ cactus/  escobar.fun/  gpu/      │
+│ sterra/  convocado/  orba-dev/   │
+│ <span class="green">6 itens</span> · todos em uso          │
+└──────────────────────────────────┘</pre>
+      </div>
+    </div>
+
+    <div id="scroll-hint" aria-hidden="true">
+      <span class="mono">SCROLL</span>
+      <div id="scroll-line"></div>
+    </div>
+  </section>
+
+  <div class="term-divider" aria-hidden="true"><pre class="mono"><span class="green">escobar@python</span>:~$ cd ./sobre
+<span class="dim">────────────────────────────────────────────────────────────────────────────</span></pre></div>
+
+  <!-- ══════════════ SOBRE ══════════════ -->
+  <section id="sobre">
+    <div class="section-label mono reveal-label scramble-target">SOBRE</div>
+    <div class="sobre-grid">
+      <div class="sobre-text reveal-block">
+        <p class="sobre-p">
+          2º ano, Marista Champagnat, POA.<br>Programando desde os 13 sem parar.
+        </p>
+        <p class="sobre-p">
+          Hoje dividido entre pesquisa acadêmica,<br>um coletivo musical, produtos pra escola<br>e clientes reais.
+        </p>
+        <pre class="ascii-deco mono" aria-hidden="true">
+[░░░░░░░░░░░░░░░░░░░░]
+ 2013      2026 →</pre>
+      </div>
+      <div class="sobre-numbers">
+        <div class="stat reveal-stat">
+          <span class="stat-num green">2.5 MIL</span>
+          <span class="stat-label mono">ACESSOS / ECOSSISTEMA</span>
+        </div>
+        <div class="stat reveal-stat">
+          <span class="stat-num">6</span>
+          <span class="stat-label mono">PROJETOS ATIVOS</span>
+        </div>
+        <div class="stat reveal-stat">
+          <span class="stat-num">13</span>
+          <span class="stat-label mono">ANOS: PRIMEIRO CÓDIGO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="term-divider" aria-hidden="true"><pre class="mono"><span class="green">escobar@python</span>:~/sobre$ ls -la ../projetos/
+total 6
+drwxr-xr-x  <span class="green">escobar.fun/</span>     [★ destaque]
+drwxr-xr-x  cactus/
+drwxr-xr-x  gpu-research/
+drwxr-xr-x  convocado/
+drwxr-xr-x  sterra/
+drwxr-xr-x  orba-dev/
+<span class="dim">────────────────────────────────────────────────────────────────────────────</span></pre></div>
+
+  <!-- ══════════════ PROJETOS ══════════════ -->
+  <section id="projetos">
+    <div class="section-label mono reveal-label scramble-target">PROJETOS</div>
+
+    <div class="ascii-sig-block mono" aria-hidden="true"><pre>
+╔══════════════════════════════════════════╗
+║  ▸ escobar@python                        ║
+║    porto alegre, brasil  ·  2026         ║
+║                                          ║
+║  hardware  ·  pesquisa  ·  produto       ║
+║  música  ·  freelance  ·  open source    ║
+╚══════════════════════════════════════════╝</pre></div>
+
+    <!-- FEATURED: escobar.fun -->
+    <article class="project-card featured" id="proj-escobar-fun" data-index="02">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">02</span>
+          <span class="mono card-year">2024 / 2026</span>
+          <span class="card-badge mono green-badge">DESTAQUE</span>
+        </div>
+        <h2 class="card-title glitch-target">escobar.fun</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+# ecossistema escolar
+{
+  EscobarAva   : <span class="green">2000</span> acessos,  # IA
+  notas-calc   : <span class="green">1000</span> acessos,  # médias
+  outros-apps  : <span class="green">+500</span>,
+  custo        : R$0,
+  equipe       : <span class="green">1</span>
+}</pre>
+        <p class="card-desc">Um ecossistema de ferramentas pra escola que fui construindo porque ninguém ia construir. EscobarAva (plataforma com IA), calculadora de notas, e mais ferramentas que somaram 2500+ acessos. Sem equipe, sem dinheiro, sem desculpa.</p>
+        <div class="card-stats mono">
+          <span class="green">2.500+ ACESSOS</span>
+          <span class="sep">/</span>
+          <span>CRESCENDO</span>
+        </div>
+        <div class="card-tags">
+          <span class="tag mono">WEB APPS</span>
+          <span class="tag mono">IA</span>
+          <span class="tag mono">PRODUTO</span>
+          <span class="tag mono">EDUCAÇÃO</span>
+          <span class="tag mono">ESCALA REAL</span>
+        </div>
+        <div class="card-visual featured-visual" aria-hidden="true">
+          <canvas id="canvas-escobar-fun"></canvas>
+        </div>
+      </div>
+    </article>
+
+    <!-- Cactus -->
+    <article class="project-card" id="proj-cactus" data-index="01">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">01</span>
+          <span class="mono card-year">2023 / HOJE</span>
+        </div>
+        <h2 class="card-title glitch-target">Cactus</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+  <span class="green">(v)</span>
+   |
+  /|\
+ ( | )
+   |
+  [=]
+SENSOR IOT</pre>
+        <p class="card-desc">Sensor que entra na terra. Lê temperatura, umidade, pressão e VOC em tempo real, manda pro celular. Hardware meu, firmware meu, app SwiftUI chegando. V2 vai detectar quando a planta está doente antes de você perceber.</p>
+        <div class="card-tags">
+          <span class="tag mono">HARDWARE</span>
+          <span class="tag mono">IOT</span>
+          <span class="tag mono">ESP32</span>
+          <span class="tag mono">TINYML</span>
+          <span class="tag mono">EDGE COMPUTING</span>
+        </div>
+        <div class="card-visual cactus-visual" aria-hidden="true">
+          <canvas id="canvas-cactus"></canvas>
+        </div>
+      </div>
+    </article>
+
+    <!-- GPU -->
+    <article class="project-card" id="proj-gpu" data-index="03">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">03</span>
+          <span class="mono card-year">2026</span>
+        </div>
+        <h2 class="card-title glitch-target">GPU Side-Channel<br>Attacks em LLMs</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+┌─NVML_SAMPLE─┐
+│ GPU <span class="green">██████░</span> │
+│ rate: <span class="green">50ms</span>  │
+│ leak: found │
+└─────────────┘</pre>
+        <p class="card-desc">A pergunta: dá pra saber o que um LLM processa só olhando o quanto ele usa a GPU? Testamos com GPT-2 e LLaMA 3.2 1B. Descobrimos uma limitação real do NVML de 50ms que ninguém havia documentado.</p>
+        <div class="card-tags">
+          <span class="tag mono">SEGURANÇA</span>
+          <span class="tag mono">MACHINE LEARNING</span>
+          <span class="tag mono">PESQUISA</span>
+          <span class="tag mono">SISTEMAS</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Convocado -->
+    <article class="project-card" id="proj-convocado" data-index="05">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">05</span>
+          <span class="mono card-year">2026 EM DEV</span>
+        </div>
+        <h2 class="card-title glitch-target">Convocado</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+ RD 1  [<span class="green">■</span>□□□□□□□□□□]
+ RD 6  [<span class="green">■■■■■■</span>□□□□□]
+ RD 11 [<span class="green">■■■■■■■■■■■</span>]
+ ⚽ SIMULANDO...</pre>
+        <p class="card-desc">Copa 2026. 11 rodadas, jogadores reais, países aleatórios. A simulação é determinística: sem IA, só atributos. O jogo foi pensado pra lançamento público desde o primeiro commit.</p>
+        <div class="card-tags">
+          <span class="tag mono">JOGOS</span>
+          <span class="tag mono">FRONTEND</span>
+          <span class="tag mono">PRODUTO</span>
+          <span class="tag mono">LANÇAMENTO PÚBLICO</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sterra -->
+    <article class="project-card" id="proj-sterra" data-index="04">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">04</span>
+          <span class="mono card-year">COLETIVO</span>
+        </div>
+        <h2 class="card-title glitch-target">Sterra</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+♪ prod → rapper
+  rapper → coder
+  coder → artista
+  artista → <span class="green">sterra</span></pre>
+        <p class="card-desc">Coletivo que fundei. Produtores, rappers, programadores e artistas de vários estados. Gente que não se conheceria, se conhecendo. Música, código e arte atravessando cidades.</p>
+        <div class="card-tags">
+          <span class="tag mono">COLETIVO</span>
+          <span class="tag mono">MÚSICA</span>
+          <span class="tag mono">COMUNIDADE</span>
+          <span class="tag mono">COLABORAÇÃO</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- Orba Dev -->
+    <article class="project-card" id="proj-orba" data-index="06">
+      <div class="card-inner">
+        <div class="card-meta">
+          <span class="mono card-num">06</span>
+          <span class="mono card-year">2024 / HOJE</span>
+        </div>
+        <h2 class="card-title glitch-target">Orba Dev</h2>
+        <pre class="ascii-deco mono card-ascii" aria-hidden="true">
+&lt;html&gt;
+  negócio local
+  + presença real
+&lt;/html&gt; <span class="green">✓ entregue</span></pre>
+        <p class="card-desc">Freelance de web pra negócios de Porto Alegre. Landing page, hospedagem, presença digital. Ciclo completo do briefing à entrega. Cliente real, dinheiro real.</p>
+        <div class="card-tags">
+          <span class="tag mono">FREELANCE</span>
+          <span class="tag mono">WEB DEV</span>
+          <span class="tag mono">NEGÓCIOS</span>
+        </div>
+      </div>
+    </article>
+
+  </section>
+
+  <div class="term-divider" aria-hidden="true"><pre class="mono"><span class="green">escobar@python</span>:~/projetos$ cd ../contato
+<span class="green">escobar@python</span>:~$ echo "fala comigo"
+<span class="dim">────────────────────────────────────────────────────────────────────────────</span></pre></div>
+
+  <!-- ══════════════ CONTATO ══════════════ -->
+  <section id="contato">
+    <canvas id="footer-canvas" aria-hidden="true"></canvas>
+
+    <div id="contato-content">
+      <div class="section-label mono reveal-label scramble-target">CONTATO</div>
+      <h2 id="contato-title">fala<br>comigo.</h2>
+
+      <div id="contato-links">
+        <a href="mailto:pedro@sterra.fun" class="contato-link hover-target">
+          <span class="mono contato-label">EMAIL</span>
+          <span class="contato-value">pedro@sterra.fun</span>
+        </a>
+        <a href="https://github.com/escobarpython" class="contato-link hover-target" target="_blank" rel="noopener">
+          <span class="mono contato-label">GITHUB</span>
+          <span class="contato-value">github.com/escobarpython</span>
+        </a>
+      </div>
+
+      <pre id="ascii-footer" class="mono" aria-hidden="true">
+╔════════════════════════════════════════════╗
+║                                            ║
+║  <span class="green">escobar@python</span>:~$ whoami               ║
+║  pedro escobar                             ║
+║                                            ║
+║  <span class="green">escobar@python</span>:~$ cat ./bio.txt        ║
+║  2º ano  ·  marista champagnat  ·  poa     ║
+║  programando desde os 13                   ║
+║                                            ║
+║  <span class="green">escobar@python</span>:~$ █                    ║
+╚════════════════════════════════════════════╝</pre>
+
+      <p id="contato-next" class="mono">
+        FREELANCER / POA & SP / 2026 / HOSTED W/ THE BEAUTIFUL TECHNOLOGIES OF STERRADEV
+      </p>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
